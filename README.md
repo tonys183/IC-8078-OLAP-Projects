@@ -1,33 +1,33 @@
-# IC-8078 — Almacenes de Datos y Procesamiento OLAP
+# IC-8078 — Data Warehouses and OLAP Processing
 
 <p align="center">
   <img alt="SQL Server" src="https://img.shields.io/badge/-SQL%20Server-CC2927?style=plastic">
   <img alt="SSIS" src="https://img.shields.io/badge/-SSIS-CC2927?style=plastic">
   <img alt="SSAS" src="https://img.shields.io/badge/-SSAS-CC2927?style=plastic">
   <img alt="Power BI" src="https://img.shields.io/badge/-Power%20BI-F2C811?style=plastic">
-  <a href="LICENSE"><img alt="Licencia GPL-3.0" src="https://img.shields.io/github/license/tonys183/IC-8078-OLAP-Proyectos?style=plastic&label=Licencia&logo=opensourceinitiative&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/github/license/tonys183/IC-8078-OLAP-Proyectos?style=plastic&label=License&logo=opensourceinitiative&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="#proyecto-i-diseño-del-almacén-de-datos">Proyecto I</a> · <a href="#proyecto-ii-procesos-etl-y-cargas-incrementales">Proyecto II</a> · <a href="#proyecto-iii-cubo-olap-y-dashboards">Proyecto III</a>
+  <a href="#project-i-data-warehouse-design">Project I</a> · <a href="#project-ii-etl-processes-and-incremental-loads">Project II</a> · <a href="#project-iii-olap-cube-and-dashboards">Project III</a>
 </p>
 
-Proyectos del curso Almacenes de Datos y Procesamiento OLAP (IC-8078), centrados en una solución de inteligencia de negocios para una librería. Los tres trabajos abarcan el diseño del almacén de datos, su alimentación mediante procesos ETL y la construcción de un cubo con visualizaciones para apoyar la toma de decisiones.
+Projects from the Data Warehouses and OLAP Processing course (IC-8078), centered on a business intelligence solution for a bookstore. The three assignments cover designing the data warehouse, populating it through ETL processes, and building a cube with visualizations to support decision-making.
 
-## Proyecto I (Diseño del almacén de datos)
+## Project I (Data warehouse design)
 
-El proyecto consistía en diseñar un almacén de datos a partir de las necesidades de análisis de un negocio. En este caso, se tomó como base una librería que comercializa libros, suministros y servicios, con el propósito de organizar la información de sus operaciones para consultar ventas y estudiar el comportamiento del negocio desde distintas perspectivas.
+The project was to design a data warehouse based on the analytical needs of a business. In this case, the basis was a bookstore that sells books, supplies, and services, with the aim of organizing information about its operations to query sales and study business performance from different perspectives.
 
-Para resolverlo, se definió una base de datos transaccional en SQL Server con clientes, artículos, pedidos y sus detalles, además de información propia de los libros, como autores, editoriales y géneros. A partir de esa estructura se planteó el modelo multidimensional, identificando dimensiones, jerarquías y medidas que permitieran transformar los registros operativos en información útil para el análisis.
+A transactional database was defined in SQL Server with customers, items, orders and order details, as well as information specific to books, such as authors, publishers, and genres. A multidimensional model was proposed based on that structure, identifying dimensions, hierarchies, and measures that could turn operational records into information useful for analysis.
 
-## Proyecto II (Procesos ETL y cargas incrementales)
+## Project II (ETL processes and incremental loads)
 
-El proyecto consistía en alimentar el almacén de datos diseñado en el primer trabajo mediante un proceso de extracción, transformación y carga (ETL). La propuesta debía trasladar los datos del sistema transaccional hacia el modelo analítico e incorporar nuevos registros mediante cargas incrementales, evitando repetir la carga completa en cada ejecución.
+The project was to populate the data warehouse designed in the first assignment through an extract, transform, and load (ETL) process. The proposal had to move data from the transactional system to the analytical model and add new records through incremental loads, avoiding a full reload on each run.
 
-La solución utiliza SQL Server Integration Services (SSIS) con paquetes desarrollados en Visual Studio. Se configuró Change Data Capture (CDC) en la base de datos de origen y se crearon tablas intermedias de staging para recibir los registros. El flujo se dividió en una etapa de extracción hacia staging y otra de transformación y carga hacia las dimensiones y la tabla de hechos, que reúne cantidades, montos, costos y ganancias para el análisis de las ventas.
+The solution uses SQL Server Integration Services (SSIS) with packages developed in Visual Studio. Change Data Capture (CDC) was configured in the source database, and staging tables were created to receive the records. The flow was divided into an extraction stage that sends data to staging and a transformation and loading stage that sends it to the dimensions and the fact table, which brings together quantities, amounts, costs, and profits for sales analysis.
 
-## Proyecto III (Cubo OLAP y dashboards)
+## Project III (OLAP cube and dashboards)
 
-El proyecto consistía en utilizar el almacén de datos de los trabajos anteriores para construir un cubo multidimensional y presentar indicadores del negocio mediante dashboards. El objetivo era facilitar la exploración de los resultados de la librería y responder preguntas de análisis mediante distintas dimensiones y niveles de detalle.
+The project was to use the data warehouse from the earlier assignments to build a multidimensional cube and present business indicators through dashboards. The objective was to make the bookstore's results easier to explore and answer analytical questions using different dimensions and levels of detail.
 
-Para resolverlo, se desarrolló un proyecto de SQL Server Analysis Services (SSAS) con un cubo y dimensiones de clientes, artículos y tiempo. El repositorio incluye un dashboard de Power BI y un archivo de Excel para la consulta y visualización de los datos, completando el recorrido desde los registros transaccionales hasta la presentación de información para la toma de decisiones.
+A SQL Server Analysis Services (SSAS) project was developed with a cube and customer, item, and time dimensions. The repository includes a Power BI dashboard and an Excel file for querying and visualizing the data, completing the path from transactional records to the presentation of information for decision-making.
